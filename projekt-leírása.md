@@ -6,4 +6,7 @@ A folyamatot ezért egy viszonylag szűk hőmérséklet tartományban 158-170°C
 
 A projekt során csupán a reagens adagolási lépés automatizálására törekedtem, ennek megfelelően a munka célja a hőmérséklet nyomon követése, és az adagoló perisztaltikus pumpa vezérlése.
 
+A szabályozási feladat ellátására egy WiFi modullal ellátott mikrovezérlőt választottam, amely felhasználásával egy távolról, vezeték nélkül is felügyelhető eszközt kívánok létrehozni. 
+Ezen felül az egység kialakítása során fontos szempont volt a méret minimalizálása a hordozhatóság, valamint a multifunkcionalitás. Így egy vezérlő akár több folyamatra is könnyen adaptálható. Összességében a cél egy laboratóriumi alkalmazásra szánt, többfunkciós szabályzó kialakítása.
+
 ![](https://user-images.githubusercontent.com/77465523/104735891-78bc5a80-5742-11eb-9508-328be7fb1fb0.jpg)
