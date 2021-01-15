@@ -25,12 +25,25 @@ PID szabályzó algoritmus változói
     float measureinterval = 1;
 
 ## Setup
-A kód indulásakor az első 20 másodpercben lehetőségünk van a serial porton keresztül egy 0/1 karakterrel megválasztani, hogy a kód Station, vagy Acces Point módban fusson
+A kód indulásakor a beépített led 3 szor felvillan, jelezve ezzel az indulást, majd az első 20 másodpercben lehetőségünk van a serial porton keresztül egy 0/1 karakterrel megválasztani, hogy a kód Station, vagy Acces Point módban fusson. A 20 másodperc lejártakor a beépített led elalszik.
+
 * Station módban a mikrokontroller a meghatározott WiFi hálózatra próbál csatlakozni.
 * Acces Point módban saját maga hoz létre egy WiFi hálózatot amire más eszközök csatlakozhatnak.
 
 A 20 másodperc lejárta után a mikrokontroller Acces Point módban indul.
 
+    pinMode(BUILTIN_LED, OUTPUT);
+    pinMode(D2,OUTPUT);
+    pinMode(A0,INPUT);
+
+    analogWriteFreq(20000);
+  
+    for (int i = 0; i <3; i++) {
+      delay(500);
+      digitalWrite(BUILTIN_LED, 1);
+      delay(500);
+      digitalWrite(BUILTIN_LED,0);
+    }
     int Ans;
     Serial.begin(115200);
     delay(5000);
@@ -44,6 +57,8 @@ A 20 másodperc lejárta után a mikrokontroller Acces Point módban indul.
       if (millis() > 20000){
         Ans = 0;}
     }while(Ans != 0 && Ans != 1);
+
+    digitalWrite(BUILTIN_LED, 1);
   
     StartServer(Ans);
 
