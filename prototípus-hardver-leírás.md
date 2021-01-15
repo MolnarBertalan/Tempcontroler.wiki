@@ -56,7 +56,7 @@ Persze a motor induktivitása miatt az áram folyásában bekövetkező változ�
 A választott elektromotor 12V DC feszültséget, valamint 200-300mA áramerősséget igényel a működéshez. Az eddigiek alapján NodeMCU kimenetként csak 3,3V feszültséget képes létrehozni, illetve a lábain folyó áramerősség is igencsak korlátozott. Ezért a motort közvetlenül a külső adapterről látom el árammal. Az áramkörbe pedig egy N-típusú MOSFET-et építek be. Ezt a NodeMCU lábairól érkező 3,3V-os PWM jel kapcsolja, és így a 12V-os áramkört is az adott jel szerint szakítja meg.
 ![Elektromotor vezérlése](https://user-images.githubusercontent.com/77465523/104732836-13ff0100-573e-11eb-9274-97a4722337a2.png)
 
-A tapasztalatok alapján az adagoló pumpa minimum ~26%-os Duty cycle esetén indul el megbízhatóan, így a vezérlő algoritmus ezt az értéket rendeli a 0%-os parancshoz. Ennek megfelelően a továbbiakban említett értékek 26-100% közötti tartományra vonatkoznak, tehát például 1% adagolási sebesség 26,1%-os Duty cycle-nak felel meg.
+A tapasztalatok alapján az adagoló pumpa minimum ~26%-os Duty cycle esetén indul el megbízhatóan, így a vezérlő algoritmus ezt az értéket rendeli a 0%-os parancshoz.
 
 # Áramellátás
 A korábbiak alapján, a jelenlegi motortípus alkalmazása esetén, az áramkörünk 12V, 5V, 3,3V feszültségű részekből áll. Szerencsére a NodeMCU GPIO lábaira 3,3V feszültség adható, így nekünk csak 12V és 5V szinteket kell megteremteni. A korábbihoz egyszerűen egy 12V-on 1,5A leadására képes adaptert választottam. Ez látja majd el a motort közvetlenül, valamint az alacsonyabb feszültségű áramköröket egy regulátoron keresztül.
