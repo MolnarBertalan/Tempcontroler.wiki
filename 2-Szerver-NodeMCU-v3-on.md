@@ -102,6 +102,7 @@ A vezérlő a megadott időintervallumonként elvégzi a hőmérséklet mérés�
       Input = analogRead(A0);
       Serial.println(Input);}
 
+Mérés előtt közvetlenül 5 ezredmásodpercre lekapcsoljuk a motort, hogy még kevésbé zavarja a mérési pontosságot.
 Ezeket az adatokat egy időbélyegzővel együtt az UpdateClient (226.sor) függvény továbbítja a Kliensnek.
 A Hálózat életben tartása érdekében ugyanilyen időközönként visszaállítjuk a watchdogtimert.
 
