@@ -49,7 +49,7 @@ A reagensek adagolására egy perisztaltikus pumpát választottam, ez tulajdonk
 
 Az elektromotor sebességét ún. PWM (pulse width modulation) módszerrel szabályozhatjuk. Ennek lényege, hogy a motorra jutó feszültséget „ki-be” kapcsolgatjuk adott frekvencián
 
-Az elvégzett kísérletek alapján a vezérlési frekvencia erőteljesen befolyásolja a mérési eredmények szórását, és mivel ez a feladat szempontjából ez kritikus tényező, végül 20000Hz-re állítottam a PWM jel frekvenciáját.
+Az elvégzett kísérletek alapján a vezérlési frekvencia erőteljesen befolyásolja a mérési eredmények szórását, és mivel ez a feladat szempontjából ez kritikus tényező, végül 1000Hz-re állítottam a PWM jel frekvenciáját.
 
 Persze a motor induktivitása miatt az áram folyásában bekövetkező változások nem pillanatszerűek. Ezért gondoskodnunk kell arról, hogy az áram kikapcsolt állapotban is ideiglenesen folyhasson tovább. Ezt egy ún. „flyback” diódával oldhatjuk meg. Ez a motorral párhuzamosan van kapcsolva és az áram ellentétes irányú folyását teszi lehetővé. Bekapcsolásnál a töltéshordozók gyorsabb elindulását pedig egy kondenzátor [470mikroF] teszi lehetővé.
 
