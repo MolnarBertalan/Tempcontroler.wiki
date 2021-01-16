@@ -32,21 +32,22 @@ A kód indulásakor a beépített led 3 szor felvillan, jelezve ezzel az indulá
 
 A 20 másodperc lejárta után a mikrokontroller Acces Point módban indul.
 
-    pinMode(BUILTIN_LED, OUTPUT);
-    pinMode(D2,OUTPUT);
-    pinMode(A0,INPUT);
+  Serial.begin(115200);
+  ESP.wdtDisable();
+  pinMode(BUILTIN_LED, OUTPUT);
+  pinMode(D2,OUTPUT);
+  pinMode(A0,INPUT);
 
-    analogWriteFreq(20000);
+  analogWriteFreq(1000);
   
-    for (int i = 0; i <3; i++) {
-      delay(500);
-      digitalWrite(BUILTIN_LED, 1);
-      delay(500);
-      digitalWrite(BUILTIN_LED,0);
-    }
-    int Ans;
-    Serial.begin(115200);
-    delay(5000);
+  for (int i = 0; i <3; i++) {
+    delay(500);
+    digitalWrite(BUILTIN_LED, 1);
+    delay(500);
+    digitalWrite(BUILTIN_LED,0);
+  }
+
+  int Ans = -1;
     Serial.println("Wifi mode? 0:AP 1:STA");
   
     do{
@@ -92,6 +93,14 @@ A vezérlő a megadott időintervallumonként elvégzi a hőmérséklet mérés�
         PWM = map(Output, 0, 1023, 266, 1023);}
     
       analogWrite(D2, PWM);}
+
+    void ReadInput(){
+      Serial.println("reading");
+      digitalWrite(D2,LOW);
+      delay(5);
+      Input = analogRead(A0);
+      Input = analogRead(A0);
+      Serial.println(Input);}
 
 Ezeket az adatokat egy időbélyegzővel együtt az UpdateClient (226.sor) függvény továbbítja a Kliensnek.
 A Hálózat életben tartása érdekében ugyanilyen időközönként visszaállítjuk a watchdogtimert.
